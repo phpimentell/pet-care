@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetCare+</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background:#edf2f7;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* CONTAINER MOBILE */
+.phone{
+    width:380px;
+    height:700px;
+    background:#fff;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,0.12);
+    position:relative;
+}
+
+/* TELAS */
+.screen{
+    display:none;
+    height:100%;
+    overflow-y:auto;
+    padding-bottom:70px;
+}
+
+.active{
+    display:block;
+}
+
+/* HEADER */
+.header{
+    background:#2ec4b6;
+    color:white;
+    padding:16px;
+    text-align:center;
+    font-size:18px;
+    font-weight:600;
+}
+
+/* CONTEÚDO */
+.content{
+    padding:16px;
+}
+
+.card{
+    background:#fff;
+    border:1px solid #eef2f7;
+    border-radius:14px;
+    padding:14px;
+    margin-top:12px;
+}
+
+.welcome{
+    font-size:20px;
+    font-weight:600;
+    color:#1e3a5f;
+}
+
+.subtitle{
+    font-size:13px;
+    color:#7a7a7a;
+    margin-top:4px;
+}
+
+.pet{
+    background:#f8fafc;
+    padding:10px;
+    border-radius:10px;
+    margin-top:8px;
+}
+
+/* BOTÕES */
+button{
+    width:100%;
+    border:none;
+    border-radius:12px;
+    padding:12px;
+    margin-top:10px;
+    background:#2ec4b6;
+    color:white;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.back{
+    background:#1e3a5f;
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #d9e2ec;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+/* MENU INFERIOR */
+.bottom-nav{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:65px;
+    background:#fff;
+    border-top:1px solid #e5e7eb;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+}
+
+.bottom-nav button{
+    background:none;
+    color:#1e3a5f;
+    font-size:12px;
+    margin:0;
+    padding:0;
+    width:auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<!-- HOME -->
+<div id="home" class="screen active">
+
+<div class="header">PetCare+</div>
+
+<div class="content">
+
+<div class="card">
+<div class="welcome">Olá, Pedro</div>
+<div class="subtitle">Gerencie seus pets com facilidade.</div>
+</div>
+
+<div class="card">
+<strong>Meus Pets</strong>
+
+<div class="pet">
+Thor • Cachorro • 4 anos
+</div>
+
+<div class="pet">
+Nina • Gato • 2 anos
+</div>
+
+<button onclick="show('cadastro')">+ Novo Pet</button>
+</div>
+
+<div class="card">
+<strong>Próximos Alertas</strong>
+<p>Vacina Thor - 15/06</p>
+<p>Consulta Nina - 20/06</p>
+</div>
+
+</div>
+</div>
+
+<!-- VACINAS -->
+<div id="vacinas" class="screen">
+
+<div class="header">Vacinas</div>
+
+<div class="content">
+
+<div class="card">
+Thor - V10 - 15/05/2026
+</div>
+
+<div class="card">
+Nina - Antirrábica - 01/06/2026
+</div>
+
+<button class="back" onclick="show('home')">Voltar</button>
+
+</div>
+</div>
+
+<!-- CONSULTAS -->
+<div id="consultas" class="screen">
+
+<div class="header">Consultas</div>
+
+<div class="content">
+
+<div class="card">
+Nina - 20/06/2026
+</div>
+
+<button class="back" onclick="show('home')">Voltar</button>
+
+</div>
+</div>
+
+<!-- HISTÓRICO -->
+<div id="historico" class="screen">
+
+<div class="header">Histórico</div>
+
+<div class="content">
+
+<div class="card">
+✔ Vacina V10<br>
+✔ Consulta Veterinária<br>
+✔ Vermífugo
+</div>
+
+<button class="back" onclick="show('home')">Voltar</button>
+
+</div>
+</div>
+
+<!-- PERFIL -->
+<div id="perfil" class="screen">
+
+<div class="header">Perfil</div>
+
+<div class="content">
+
+<div class="card">
+Nome: Pedro Henrique<br>
+Email: pedro@email.com
+</div>
+
+<button class="back" onclick="show('home')">Voltar</button>
+
+</div>
+</div>
+
+<!-- CADASTRO -->
+<div id="cadastro" class="screen">
+
+<div class="header">Novo Pet</div>
+
+<div class="content">
+
+<div class="card">
+
+<input type="text" placeholder="Nome do Pet">
+<input type="text" placeholder="Espécie">
+<input type="number" placeholder="Idade">
+
+<button onclick="alert('Pet cadastrado!')">
+Salvar
+</button>
+
+</div>
+
+<button class="back" onclick="show('home')">Voltar</button>
+
+</div>
+</div>
+
+<!-- MENU -->
+<div class="bottom-nav">
+<button onclick="show('home')">Home</button>
+<button onclick="show('vacinas')">Vacinas</button>
+<button onclick="show('consultas')">Consultas</button>
+<button onclick="show('historico')">Histórico</button>
+<button onclick="show('perfil')">Perfil</button>
+</div>
+
+</div>
+
+<script>
+function show(id){
+    document.querySelectorAll('.screen')
+        .forEach(s => s.classList.remove('active'));
+
+    document.getElementById(id)
+        .classList.add('active');
+}
+</script>
+
+</body>
+</html>
